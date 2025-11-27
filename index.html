@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Package Tracking Dashboard — Preview</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">📦</div>
+        <div>
+          <h1>Package Tracking Dashboard</h1>
+          <p class="muted">Enter a tracking ID to view a neutral, professional status overview.</p>
+        </div>
+      </div>
+      <nav class="actions">
+        <button id="themeToggle" class="btn ghost">Toggle Theme</button>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section class="panel search-panel">
+        <label for="trackingInput" class="label">Tracking ID</label>
+        <div class="row">
+          <input id="trackingInput" class="input" placeholder="e.g. 395195372590" value="395195372590" />
+          <button id="btnTrack" class="btn primary">Check Status</button>
+        </div>
+        <p class="helper">This is a neutral demonstration. Replace the logic to connect to a real API for live data.</p>
+      </section>
+
+      <section id="result" class="panel result hidden" aria-live="polite">
+        <div class="grid">
+          <div class="card info-card">
+            <h3>Shipment Overview</h3>
+            <dl>
+              <dt>Tracking ID</dt><dd id="r-id">—</dd>
+              <dt>Status</dt><dd id="r-status">—</dd>
+              <dt>Last Update</dt><dd id="r-update">—</dd>
+              <dt>Security Level</dt><dd id="r-security">Standard</dd>
+            </dl>
+            <div class="cta-row">
+              <button id="btnPrint" class="btn outline">Print</button>
+              <button id="btnCopy" class="btn outline">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="card timeline-card">
+            <h3>Delivery Timeline</h3>
+            <ol id="timeline" class="timeline">
+              <!-- timeline items inserted by JS -->
+            </ol>
+          </div>
+        </div>
+
+        <div class="card notes-card">
+          <h3>Notes & Actions</h3>
+          <ul id="notes" class="notes">
+            <!-- notes inserted by JS -->
+          </ul>
+        </div>
+      </section>
+
+      <footer class="footer muted">
+        Neutral demo dashboard • Not affiliated with any carrier • Built for testing & UI purposes
+      </footer>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
